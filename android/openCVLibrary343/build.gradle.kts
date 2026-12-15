@@ -19,6 +19,7 @@ plugins {
 android {
     // Note that these versions must be kept in sync with the versions in the main build.gradle
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = 24
