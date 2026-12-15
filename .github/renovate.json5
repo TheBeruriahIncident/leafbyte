@@ -5,6 +5,7 @@
   "assignees": [
     "TheBeruriahIncident",
   ],
+  "configMigration" : true,
   "dependencyDashboard": true,
   "dependencyDashboardAutoclose": true,
   "dependencyDashboardOSVVulnerabilitySummary": "all",
