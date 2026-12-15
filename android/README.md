@@ -41,4 +41,3 @@ Regarding code coverage reports:
 - To check coverage from instrumented tests, run `./gradlew connectedCheck` and find the report at `- app/build/reports/coverage/androidTest/debug/connected/report.xml`
 - Either file can be opened in Android Studio with "Import External Coverage Report..."
 - It's not yet clear why Jacoco generates different formats for unit and instrumented or how to combine the two reports
-

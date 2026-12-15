@@ -125,8 +125,9 @@ android {
                 "clearPackageData" to "true",
             )
         applicationId = "com.thebluefolderproject.leafbyte"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
+        compileSdkMinor = 1
         versionCode = 1
         versionName = "0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
