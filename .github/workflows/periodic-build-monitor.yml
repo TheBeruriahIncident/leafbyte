@@ -1,0 +1,47 @@
+# This workflow monitors other periodic builds (e.g. initially CodeQL which is now running weekly rather than on every PR) and opens an issue on failure
+name: "Monitor Periodic Builds"
+
+on:
+  workflow_run:
+    workflows: ["CodeQL"]
+    types: [completed]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: periodic-build-monitor-${{ github.event.workflow_run.name }}
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue if build failed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+        run: |
+          TITLE="$WORKFLOW is failing"
+
+          ISSUE=$(gh issue list --state open \
+            --search "\"$TITLE\" in:title" \
+            --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" \
+            | head -1)
+
+          if [[ "$RESULT" == "failure" ]]; then
+            if [[ -z "$ISSUE" ]]; then
+              gh issue create \
+                --title "$TITLE" \
+                --body "A periodic build failed. [View run]($RUN_URL)"
+            else
+              gh issue comment "$ISSUE" \
+                --body "Failed again. [View run]($RUN_URL)"
+            fi
+          elif [[ "$RESULT" == "success" && -n "$ISSUE" ]]; then
+            gh issue close "$ISSUE" \
+              --comment "Periodic build is passing again. [View run]($RUN_URL)"
+          fi
