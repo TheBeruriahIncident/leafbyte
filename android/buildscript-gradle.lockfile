@@ -1,7 +1,6 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
-# To regenerate this file, run: ./gradlew dependencies --write-locks
 androidx.databinding:databinding-common:9.3.3=classpath
 androidx.databinding:databinding-compiler-common:9.3.3=classpath
 com.android.databinding:baseLibrary:9.3.3=classpath
@@ -72,13 +71,15 @@ com.squareup.okio:okio-jvm:3.15.0=classpath
 com.squareup.okio:okio:3.15.0=classpath
 com.squareup:javapoet:1.13.0=classpath
 com.squareup:javawriter:2.5.0=classpath
+com.squareup:kotlinpoet-jvm:2.1.0=classpath
+com.squareup:kotlinpoet:2.1.0=classpath
 com.sun.istack:istack-commons-runtime:3.0.8=classpath
 com.sun.xml.fastinfoset:FastInfoset:1.2.16=classpath
 commons-codec:commons-codec:1.17.1=classpath
 commons-io:commons-io:2.16.1=classpath
 commons-logging:commons-logging:1.2=classpath
-dev.zacsweers.moshix:moshi-sealed-reflect:0.37.0=classpath
-dev.zacsweers.moshix:moshi-sealed-runtime:0.37.0=classpath
+dev.zacsweers.moshix:moshi-sealed-reflect:0.30.0=classpath
+dev.zacsweers.moshix:moshi-sealed-runtime:0.30.0=classpath
 io.gitlab.arturbosch.detekt:detekt-gradle-plugin:1.23.8=classpath
 io.gitlab.arturbosch.detekt:io.gitlab.arturbosch.detekt.gradle.plugin:1.23.8=classpath
 jakarta.activation:jakarta.activation-api:1.2.1=classpath
@@ -120,10 +121,10 @@ org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-native-utils:2.4.21=classpath
-org.jetbrains.kotlin:kotlin-reflect:2.4.0=classpath
+org.jetbrains.kotlin:kotlin-reflect:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.21=classpath
-org.jetbrains.kotlin:kotlin-stdlib:2.4.0=classpath
+org.jetbrains.kotlin:kotlin-stdlib:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-tooling-core:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-util-io:2.4.21=classpath
 org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.21=classpath
